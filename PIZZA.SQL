@@ -38,6 +38,15 @@ CREATE TABLE order_pizzas (
 	FOREIGN KEY (pizza_id) REFERENCES pizzas(pizza_id)
 );
 
+CREATE TABLE order_pizza_toppings (
+	order_pizza_id INTEGER,
+	topping_id INTEGER,
+	order_topping_price REAL NOT NULL CHECK (order_topping_price >= 0),
+	PRIMARY KEY (order_pizza_id, topping_id),
+	FOREIGN KEY (order_pizza_id) REFERENCES order_pizzas(order_pizza_id) ON DELETE CASCADE,
+	FOREIGN KEY (topping_id) REFERENCES toppings(topping_id)
+);
+
 CREATE TABLE order_drinks (
 	order_id INTEGER,
 	drink_id INTEGER,
@@ -46,15 +55,6 @@ CREATE TABLE order_drinks (
 	PRIMARY KEY (order_id, drink_id),
 	FOREIGN KEY (order_id) REFERENCES orders(order_id) ON DELETE CASCADE,
 	FOREIGN KEY (drink_id) REFERENCES drinks(drink_id)
-);
-
-CREATE TABLE order_pizza_toppings (
-	order_pizza_id INTEGER,
-	topping_id INTEGER,
-	order_topping_price REAL NOT NULL CHECK (order_topping_price >= 0),
-	PRIMARY KEY (order_pizza_id, topping_id),
-	FOREIGN KEY (order_pizza_id) REFERENCES order_pizzas(order_pizza_id) ON DELETE CASCADE,
-	FOREIGN KEY (topping_id) REFERENCES toppings(topping_id)
 );
 
 INSERT INTO pizzas (pizza_name, current_pizza_price)
